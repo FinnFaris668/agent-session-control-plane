@@ -1,0 +1,26 @@
+:root {
+  --bg: #f3efe6;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --accent: #0f6b5c;
+  --accent-2: #b45309;
+  --panel: rgba(255,255,255,0.72);
+  --line: rgba(28,25,21,0.12);
+  --danger: #9f1239;
+  --ok: #047857;
+  --shadow: 0 18px 50px rgba(28,25,21,0.08);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #dceee8 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #f6e2c8 0%, transparent 50%),
+    var(--bg);
+}
+button, input, textarea, select { font: inherit; }
