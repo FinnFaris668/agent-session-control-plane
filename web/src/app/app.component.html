@@ -1,0 +1,34 @@
+<div class="shell">
+  <header>
+    <div>
+      <p class="brand">SessionPlane</p>
+      <h1>Agent session control plane</h1>
+      <p class="lede">Provision operators from Workday, drive Azure AI session steps, and bill with Stripe test checkout.</p>
+    </div>
+    <p class="status" [attr.data-on]="apiOnline()">{{ apiOnline() === true ? 'API connected' : apiOnline() === false ? 'API offline' : 'Checking…' }}</p>
+  </header>
+  @if (error()) { <div class="alert">{{ error() }}</div> }
+  <main class="grid">
+    <section class="panel">
+      <h2>Start session</h2>
+      <label>Operator email <input [(ngModel)]="email" /></label>
+      <label>Goal <textarea rows="4" [(ngModel)]="goal"></textarea></label>
+      <button class="btn" (click)="start()" [disabled]="busy()">Start</button>
+    </section>
+    <section class="panel grow">
+      <h2>Live session</h2>
+      @if (!session) { <p class="empty">Start a session to stream events.</p> }
+      @else {
+        <p class="meta">{{ session.workerName || 'Guest' }} · {{ statusLabel(session.state) }}</p>
+        <p class="reply">{{ session.lastAgentReply }}</p>
+        <ol class="events">@for (e of session.events; track $index) { <li>{{ e }}</li> }</ol>
+        <label>Next instruction <textarea rows="3" [(ngModel)]="instruction"></textarea></label>
+        <div class="row">
+          <button class="btn" (click)="step()" [disabled]="busy()">Run step</button>
+          <button class="btn ghost" (click)="checkout()" [disabled]="busy()">Checkout $40</button>
+          <button class="btn ghost" (click)="confirm()" [disabled]="busy()">Confirm payment</button>
+        </div>
+      }
+    </section>
+  </main>
+</div>
